@@ -42,55 +42,6 @@ dbMongo()
 app.use('/robiotics', allRoutes);
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
-const views = path.join(__dirname, 'src', 'views');
-
-app.get('/', (req: Request, res: Response) => {
-  console.log('usuario loggeado ', req.session.sessuser);
-  if (req.session.sessuser) {
-    res.sendFile(path.join(views, 'main.html'));
-  } else {
-    res.sendFile(path.join(views, 'login.html'));
-  }
-});
-
-app.get('/chglogin', (req: Request, res: Response) => {
-  console.log('cambio de password', req.session.sessuser);
-  res.sendFile(path.join(views, 'chglogin.html'));
-});
-
-app.get('/pacientes', (req: Request, res: Response) => {
-  console.log('usuario loggeado pacientes', req.session.sessuser);
-  res.sendFile(path.join(views, 'pacientes.html'));
-});
-
-app.get('/doctores', (_req: Request, res: Response) => {
-  res.sendFile(path.join(views, 'doctores.html'));
-});
-
-app.get('/organos', (_req: Request, res: Response) => {
-  res.sendFile(path.join(views, 'organos.html'));
-});
-
-app.get('/intervenciones', (_req: Request, res: Response) => {
-  res.sendFile(path.join(views, 'intervenciones.html'));
-});
-
-app.get('/header', (_req: Request, res: Response) => {
-  res.sendFile(path.join(views, 'header.html'));
-});
-
-app.get('/menu', (req: Request, res: Response) => {
-  const perfil = req.session.sessprofile;
-  console.log('menu=>', perfil);
-
-  if (perfil === 'admin') {
-    res.sendFile(path.join(views, 'menu-admin.html'));
-  } else if (perfil === 'user') {
-    res.sendFile(path.join(views, 'menu-user.html'));
-  } else {
-    res.status(401).send('No autorizado');
-  }
-});
 
 const server = app.listen(process.env.PORT || 3001, () => {
   const { port } = server.address() as AddressInfo;
