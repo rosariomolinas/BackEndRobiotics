@@ -24,7 +24,7 @@ const traertodos =  (req, res) =>
 const traeralgunos =  (req, res) =>
     {
         
-        console.log("todos algunos órganos (filtros)..." );
+        console.log("algunos órganos (filtros)..." );
         let  record = { ...req.query };
         const jquery: Record<string, any> = {};
         console.log('req.body', record);

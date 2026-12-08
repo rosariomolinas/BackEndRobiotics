@@ -107,44 +107,6 @@ const validar =  (req, res) =>
                 
         } 
 
-const validar2 =  (req, res) =>
-    {
-
-        console.log("Validar usuario...");
-        console.log("usuario sesión antes:",  req.session.sessuser );
-        
-        let  record = { ...req.body }
-        console.log('req.body', record)
-        var id = crypto.randomBytes(20).toString('hex');
-        usuarios.findOne({"user" : record.user, "password" : record.password} ).then((resultado) => 
-            { 
-                
-                if (resultado==null) 
-                { 
-                    res.status(200).json({ "data" : false, "message": "Usuario o Clave incorrectos" })
-                } 
-                else 
-                { 
-                    console.log("RESULTADO:",  resultado );
-                    console.log("usuario sesión:",  req.session.sessuser );
-                    console.log("usuario resultado:",  resultado.user);
-
-                    
-                        console.log("usuario token:",  id);
-                        req.session.sessuser = resultado.user;
-                        req.session.sessprofile = resultado.profile;
-                        console.log("perfil",  resultado.profile);
-                        console.log("usuario sesión después:",  req.session.sessuser );
-                        res.status(200).json({ "data" : true, "token" : id , "message": "Usuario válido" })
-
-                                            
-
-                } 
-            });
-            
-            
-    } 
-    
 
 const pwdUpdate =  (req, res) =>
     {

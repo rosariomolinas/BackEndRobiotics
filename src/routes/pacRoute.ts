@@ -7,6 +7,48 @@ pacRouter.route("/findname").get(pacController.findName  );
 pacRouter.route("/findall").get(pacController.findAll  );
 pacRouter.route("/update").put(pacController.update  );
 pacRouter.route("/remove").delete(pacController.remove  );
-pacRouter.route("/next").get(pacController.next  );
-pacRouter.route("/previous").get(pacController.previous  );
+
 export default pacRouter;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// pacRouter.route("/next").get(pacController.next  );
+// pacRouter.route("/previous").get(pacController.previous  );

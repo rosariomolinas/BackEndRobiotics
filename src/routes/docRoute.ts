@@ -13,6 +13,26 @@ docRouter.route("/remove").delete(docController.remove);
 export default docRouter;
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // import express from 'express';
 // import * as docController from "../controllers/docController";
 // const docRouter = express.Router();
