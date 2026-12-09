@@ -11,5 +11,5 @@
     "skipLibCheck": true
   },
   "include": ["index.ts", "src/**/*"],
-  "exclude": ["node_modules", "dist", "public"]
+  "exclude": ["node_modules", "dist", "public", "**/*.test.ts"]
 }

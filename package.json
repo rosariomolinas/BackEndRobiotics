@@ -40,7 +40,8 @@
     "typescript": "^5.9.3"
   },
   "jest": {
-    "preset": "ts-jest",
-    "testEnvironment": "node"
-  }
+  "preset": "ts-jest",
+  "testEnvironment": "node",
+  "testPathIgnorePatterns": ["/node_modules/", "/dist/"]
+}
 }
