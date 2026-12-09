@@ -31,7 +31,7 @@ describe('Creación de Paciente, Doctor e Intervención ', () => {
   it('crear un doctor nuevo', async () => {
     const res = await request(app)
       .post('/robiotics/doctor/addnew')
-      .send({ "nombre" :  "Victor" , "apellido" :  "Von Doom" , "matricula":  103993 });      
+      .send({ "nombre" :  "Victor" , "apellido" :  "Von Doom" , "matricula":  Date.now() % 1000000000 });     
     expect(res.status).toBe(200);
     expect(res.body.data[0].nombre).toBe("Victor");
     expect(res.body.data[0].apellido).toBe("Von Doom");
