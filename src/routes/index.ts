@@ -9,15 +9,16 @@ import docRouter from "./docRoute";
 import usuRouter from "./usuRoute";
 import intervRoute from "./intervRoute";
 import resuRouter from "./resuRoute";
+import { proteger } from "../middleware/auth";
 
 
-router.use("/pac", pacRouter);
-router.use("/org", orgRouter);
-router.use("/medica", medicaRouter);
-router.use("/doctor", docRouter);
+router.use("/pac", proteger("user"), pacRouter);
+router.use("/org", proteger("admin"), orgRouter);
+router.use("/medica", proteger(), medicaRouter);
+router.use("/doctor", proteger("admin"), docRouter);
 router.use("/usuarios", usuRouter);
-router.use("/interv", intervRoute);
-router.use("/resu", resuRouter);
+router.use("/interv", proteger("user"), intervRoute);
+router.use("/resu", proteger("user"), resuRouter);
 
 export default router;
 
