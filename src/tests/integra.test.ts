@@ -3,10 +3,25 @@ import app from '../../app';
 import dbMongo from '../../src/db/dbconnect';
 
 
+// Inicia sesión y devuelve el token (las rutas protegidas lo exigen)
+async function login(user: string, password: string): Promise<string> {
+  const res = await request(app)
+    .get('/robiotics/usuarios/validar')
+    .query({ user, password });
+  expect(res.body.data).toBe(true);
+  return res.body.token;
+}
+
+
 describe('Creación de Paciente, Doctor e Intervención ', () => {
+
+  let tokenUser = '';    // perfil "user": pacientes e intervenciones
+  let tokenAdmin = '';   // perfil "admin": doctores y órganos
 
   beforeAll(async () => {
     await dbMongo();  // conectar antes de correr los tests
+    tokenUser = await login('luke', 'luk');
+    tokenAdmin = await login('admin', 'admin4321');
   });
 
   afterAll(async () => {
@@ -18,6 +33,7 @@ describe('Creación de Paciente, Doctor e Intervención ', () => {
   it('crear un paciente nuevo', async () => {
     const res = await request(app)
       .post('/robiotics/pac/addnew')
+      .set('Authorization', `Bearer ${tokenUser}`)
       .send({ "nombre" :  "Steve" , "apellido" :  "Rogers" , "edad" :  41 });  
 
     expect(res.status).toBe(200);
@@ -31,6 +47,7 @@ describe('Creación de Paciente, Doctor e Intervención ', () => {
   it('crear un doctor nuevo', async () => {
     const res = await request(app)
       .post('/robiotics/doctor/addnew')
+      .set('Authorization', `Bearer ${tokenAdmin}`)
       .send({ "nombre" :  "Victor" , "apellido" :  "Von Doom" , "matricula":  Date.now() % 1000000000 });     
     expect(res.status).toBe(200);
     expect(res.body.data[0].nombre).toBe("Victor");
@@ -39,42 +56,37 @@ describe('Creación de Paciente, Doctor e Intervención ', () => {
     newDoc = res.body.data[0].code;
   });
 
-  it('Nueva intervención con Paciente: ' + newPac + ' y Doctor ' + newDoc +' creados ', async () => {
+  it('Nueva intervención con el paciente y el doctor creados', async () => {
     
     const res = await request(app)
       .post('/robiotics/interv/addnew')
+      .set('Authorization', `Bearer ${tokenUser}`)
       .send({ "paciente" : newPac, "doctor" : newDoc, "fecint" : "12/05/2026", "costo" : 110, "tiempo" : 60,  "ruta" : [ { "organo" : 6 , "mtejido" : true, "msangre" : true,  "tomo3d" : false, "medica" : 0 }, { "organo" : 7 , "mtejido" : false, "msangre" : true, "tomo3d" : false, "medica" : 0 } ]  }); 
 
     expect(res.status).toBe(200);
     expect(res.body.message).toBe('Datos de la intervención guardados');
   });
 
- 
+  it('sin token no se puede crear un paciente (401)', async () => {
+    const res = await request(app)
+      .post('/robiotics/pac/addnew')
+      .send({ "nombre" :  "Sin" , "apellido" :  "Sesion" , "edad" :  30 });
+
+    expect(res.status).toBe(401);
+    expect(res.body.message).toBe('Debe iniciar sesión');
+  });
+
+  it('un usuario "user" no puede crear un doctor (403)', async () => {
+    const res = await request(app)
+      .post('/robiotics/doctor/addnew')
+      .set('Authorization', `Bearer ${tokenUser}`)
+      .send({ "nombre" :  "No" , "apellido" :  "Autorizado" , "matricula":  999 });
+
+    expect(res.status).toBe(403);
+    expect(res.body.message).toBe('No tiene permiso para realizar esta acción');
+  });
 
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
