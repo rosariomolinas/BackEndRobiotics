@@ -70,14 +70,9 @@ Después abrí `.env` con cualquier editor y completá los valores:
 | `sangre_tiempo` | Tiempo del análisis de sangre | `20` |
 | `tomo3d_tiempo` | Tiempo de la tomografía 3D | `10` |
 
-> **Base de datos:** el proyecto se conecta a MongoDB Atlas. Los datos de acceso
-> a la base del proyecto **no se publican en el repositorio**. Pedíselos al equipo
-> de desarrollo, o usá tu propio cluster de Atlas.
->
-> Si usás tu propio cluster, en Atlas entrá a **Network Access** y permití tu
-> dirección IP. Si no, la conexión va a ser rechazada.
-
-> ⚠️ **Nunca subas el archivo `.env` a GitHub.** Ya está incluido en `.gitignore`.
+> **Base de datos:**  el proyecto utiliza MongoDB Atlas. Las credenciales de la base de datos del equipo no están incluidas en el repositorio. Para utilizarlas, solicitarlas al equipo de desarrollo. También se puede configurar un cluster propio.
+En caso de utilizar una base de datos propia, hay que ingresar a Network Access en MongoDB Atlas y habilitar la dirección IP desde la que se realizará la conexión.
+Importante: no subir el archivo .env a GitHub. Está incluido en .gitignore para evitar que se publiquen las credenciales y otros datos de configuración.
 
 ---
 
@@ -85,7 +80,7 @@ Después abrí `.env` con cualquier editor y completá los valores:
 
 ### Modo desarrollo
 
-Se reinicia solo cada vez que guardás un cambio en el código:
+El servidor se reinicia automáticamente cuando se guardan cambios en el código.:
 
 ```bash
 npm run dev
@@ -93,7 +88,7 @@ npm run dev
 
 ### Modo producción
 
-Compila TypeScript a JavaScript (carpeta `dist/`) y ejecuta la versión compilada:
+Compilar TypeScript a JavaScript (carpeta `dist/`) y ejecutar la versión compilada:
 
 ```bash
 npm run build
@@ -102,7 +97,7 @@ npm start
 
 ### Cómo saber si funciona
 
-En la terminal tienen que aparecer estos mensajes:
+Al iniciar el backend, la terminal debe mostrar mensajes similares a los siguientes:
 
 ```
 App now running on port 8080
@@ -110,15 +105,15 @@ Database is connected
 Conectado a la base
 ```
 
-Para probarlo, abrí en el navegador:
+Para comprobar que la API responde, abrir en el navegador:
 
 ```
 http://localhost:8080/robiotics/org/traertodos
 ```
 
-Tiene que mostrar la lista de órganos en formato JSON.
+La respuesta debe mostrar la lista de órganos en formato JSON.
 
-Para usar el sistema completo, dejá esta terminal abierta y seguí las
+Para utilizar el sistema completo, dejar el backend en ejecución y seguir las
 instrucciones del [frontend](https://github.com/rosariomolinas/FrontEndRobiotics).
 
 ---
@@ -127,8 +122,8 @@ instrucciones del [frontend](https://github.com/rosariomolinas/FrontEndRobiotics
 
 | Comando | Qué hace |
 |---|---|
-| `npm install` | Instala las dependencias |
-| `npm run dev` | Ejecuta en modo desarrollo, con reinicio automático (nodemon + ts-node) |
+| `npm install` | Instala las dependencias del proyecto |
+| `npm run dev` | Inicia el servidor en modo desarrollo, utilizando nodemon y ts-node. |
 | `npm run build` | Compila TypeScript a JavaScript en la carpeta `dist/` |
 | `npm start` | Ejecuta la versión compilada (`dist/index.js`) |
 | `npm test` | Ejecuta los tests (Jest) |
@@ -157,7 +152,7 @@ Ejecuta los tests de `src/tests` con Jest y Supertest:
 
 ## Rutas principales de la API
 
-Documentación completa, con parámetros y ejemplos: [API.md](API.md)
+La documentación completa de la API, con parámetros y ejemplos de uso, se encuentra en: [API.md](API.md)
 
 Todas las rutas empiezan con `/robiotics`:
 
@@ -178,8 +173,8 @@ Todas las rutas empiezan con `/robiotics`:
 | Problema | Solución |
 |---|---|
 | `Error connecting to the database` | Verificar `db_user`, `db_password` y `mongo_url` en `.env`. También comprobar que la dirección IP esté habilitada en  Atlas (**Network Access**). |
-| `EADDRINUSE: address already in use` | El puerto ya está en uso. Cerrá el otro programa o cambiá `PORT` en `.env` |
-| `Cannot use import statement outside a module` al ejecutar `npm start` | Falta compilar: ejecutá `npm run build` antes de `npm start` |
+| `EADDRINUSE: address already in use` | El puerto configurado ya está ocupado. Cerrar el otro proceso o cambiar el valor de `PORT` en `.env`.|
+| `Cannot use import statement outside a module` al ejecutar `npm start` | Ejecutar primero `npm run build` antes de `npm start` |
 | El frontend muestra un error de CORS | `FRONTEND_URL` tiene que coincidir exactamente con la dirección del frontend, sin `/` al final |
 
 ---
