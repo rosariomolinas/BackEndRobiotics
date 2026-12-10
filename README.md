@@ -177,7 +177,7 @@ Todas las rutas empiezan con `/robiotics`:
 
 | Problema | Solución |
 |---|---|
-| `Error connecting to the database` | Revisá `db_user`, `db_password` y `mongo_url` en `.env`, y que tu IP esté habilitada en Atlas (**Network Access**) |
+| `Error connecting to the database` | Verificar `db_user`, `db_password` y `mongo_url` en `.env`. También comprobar que la dirección IP esté habilitada en  Atlas (**Network Access**). |
 | `EADDRINUSE: address already in use` | El puerto ya está en uso. Cerrá el otro programa o cambiá `PORT` en `.env` |
 | `Cannot use import statement outside a module` al ejecutar `npm start` | Falta compilar: ejecutá `npm run build` antes de `npm start` |
 | El frontend muestra un error de CORS | `FRONTEND_URL` tiene que coincidir exactamente con la dirección del frontend, sin `/` al final |
