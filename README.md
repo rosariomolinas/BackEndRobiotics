@@ -7,8 +7,7 @@ API REST del sistema Robiotics. Gestiona pacientes, doctores, órganos, interven
 - **Versión publicada:** https://backendrobiotics.onrender.com
 
 > El backend no tiene pantallas propias. Responde datos en formato JSON a las
-> rutas que empiezan con `/robiotics`. Si abrís la dirección raíz (`/`), vas a
-> ver `Cannot GET /`, y es normal.
+> rutas que empiezan con `/robiotics`. 
 
 ---
 
