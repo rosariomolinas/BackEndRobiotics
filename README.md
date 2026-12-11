@@ -6,8 +6,7 @@ API REST del sistema Robiotics. Gestiona pacientes, doctores, órganos, interven
 - **Frontend del proyecto:** [FrontEndRobiotics](https://github.com/rosariomolinas/FrontEndRobiotics)
 - **Versión publicada:** https://backendrobiotics.onrender.com
 
-> El backend no tiene pantallas propias. Responde datos en formato JSON a las
-> rutas que empiezan con `/robiotics`. 
+> El backend responde en formato JSON a las rutas que empiezan con `/robiotics`. 
 
 ---
 
