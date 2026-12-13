@@ -59,7 +59,6 @@ Después abrí `.env` con cualquier editor y completá los valores:
 | `db_user` | Usuario de la base de datos MongoDB Atlas | `miusuario` |
 | `db_password` | Contraseña de ese usuario | `miclave` |
 | `mongo_url` | Dirección del cluster y nombre de la base (sin `mongodb+srv://`) | `cluster0.xxxxx.mongodb.net/Ejemplo` |
-| `SESSION_SECRET` | Texto secreto cualquiera para firmar las sesiones | `una-frase-larga-secreta` |
 | `FRONTEND_URL` | Dirección del frontend (para permitir el acceso por CORS) | `http://localhost:3000` |
 | `tejido_costo` | Costo del análisis de tejido | `40` |
 | `sangre_costo` | Costo del análisis de sangre | `70` |
@@ -182,7 +181,7 @@ Todas las rutas empiezan con `/robiotics`:
 ```
 BackEndRobiotics
 ├── index.ts            Punto de entrada: conecta la base y levanta el servidor
-├── app.ts              Configuración de Express (CORS, sesión, rutas)
+├── app.ts              Configuración de Express (CORS, rutas)
 ├── src
 │   ├── controllers     Lógica de cada recurso
 │   ├── db              Conexión a MongoDB y modelos de Mongoose
